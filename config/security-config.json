@@ -113,6 +113,12 @@
           "pattern": "dangerouslySetInnerHTML",
           "severity": "medium",
           "description": "检测React dangerouslySetInnerHTML使用"
+        },
+        {
+          "name": "console_log_usage",
+          "pattern": "console\.log\\s*\\(",
+          "severity": "low",
+          "description": "检测console.log使用"
         }
       ]
     },
