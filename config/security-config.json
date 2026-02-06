@@ -113,6 +113,18 @@
           "pattern": "dangerouslySetInnerHTML",
           "severity": "medium",
           "description": "检测React dangerouslySetInnerHTML使用"
+        },
+        {
+          "name": "document_domain_usage",
+          "pattern": "document\\.domain\\s*=",
+          "severity": "high",
+          "description": "检测document.domain的使用，可能存在安全风险"
+        },
+        {
+          "name": "postmessage_wildcard_targetorigin",
+          "pattern": "\\.postMessage\\(\\s*[^,]+,\\s*['\"]\\*['\"]\\s*\\)",
+          "severity": "critical",
+          "description": "检测postMessage使用通配符targetOrigin，可能导致信息泄露"
         }
       ]
     },
