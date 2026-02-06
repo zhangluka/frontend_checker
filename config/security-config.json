@@ -1,0 +1,252 @@
+{
+  "repositories": [
+    {
+      "name": "panamera_bricks_1",
+      "url": "git@github.com:zhangluka/panamera_bricks_1.git",
+      "branch": "main"
+    },
+    {
+      "name": "NeteaseMusic-qingtian-comment",
+      "url": "git@github.com:zhangluka/NeteaseMusic-qingtian-comment.git",
+      "branch": "master"
+    }
+  ],
+  "securityRules": {
+    "dependencies": {
+      "axios": {
+        "minVersion": "0.21.0",
+        "severity": "high",
+        "description": "Axios版本必须不低于0.21.0以修复安全漏洞"
+      },
+      "lodash": {
+        "minVersion": "4.17.21",
+        "severity": "medium",
+        "description": "Lodash版本必须不低于4.17.21"
+      }
+    },
+    "sensitiveData": {
+      "patterns": [
+        {
+          "name": "private_key",
+          "pattern": "private[_-]?key[\"']?\\s*[:=]\\s*['\"]\\s*-----BEGIN",
+          "severity": "critical",
+          "description": "检测私钥信息"
+        },
+        {
+          "name": "public_key",
+          "pattern": "public[_-]?key[\"']?\\s*[:=]\\s*['\"]\\s*-----BEGIN",
+          "severity": "high",
+          "description": "检测公钥信息"
+        },
+        {
+          "name": "api_key",
+          "pattern": "(api[_-]?key|apikey)[\"']?\\s*[:=]\\s*['\"][a-zA-Z0-9]{16,}",
+          "severity": "high",
+          "description": "检测API密钥"
+        },
+        {
+          "name": "password",
+          "pattern": "(password|passwd|pwd)[\"']?\\s*[:=]\\s*['\"][^'\"]{6,}",
+          "severity": "medium",
+          "description": "检测明文密码"
+        },
+        {
+          "name": "private_key_enhanced",
+          "pattern": "(?:privatekey|private_key)\\s*[:=]\\s*['\"][^'\"]{16,}['\"]",
+          "severity": "critical",
+          "description": "检测私钥硬编码"
+        },
+        {
+          "name": "token_leakage",
+          "pattern": "(?:token|access[_\\-]?token|auth[_\\-]?token|api[_\\-]?key)\\s*[:=]\\s*['\"][^'\"]{8,}['\"]",
+          "severity": "critical",
+          "description": "检测Token泄漏"
+        },
+        {
+          "name": "authorization_header",
+          "pattern": "[\"']Authorization[\"']\\s*:\\s*[\"']Bearer\\s+\\S{10,}[\"']",
+          "severity": "critical",
+          "description": "检测Authorization头硬编码"
+        },
+        {
+          "name": "phone_number",
+          "pattern": "\\b1[3-9]\\d{9}\\b",
+          "severity": "high",
+          "description": "检测手机号硬编码"
+        },
+        {
+          "name": "cmb_email",
+          "pattern": "['\"][^'\"]*@cmb(?:china|wm)\\.com['\"]",
+          "severity": "high",
+          "description": "检测招行邮箱硬编码"
+        }
+      ]
+    },
+    "insecureCode": {
+      "patterns": [
+        {
+          "name": "eval_usage",
+          "pattern": "eval\\s*\\(",
+          "severity": "high",
+          "description": "检测eval函数使用"
+        },
+        {
+          "name": "inner_html",
+          "pattern": "innerHTML\\s*=",
+          "severity": "medium",
+          "description": "检测innerHTML直接赋值"
+        },
+        {
+          "name": "outer_html",
+          "pattern": "outerHTML\\s*=",
+          "severity": "medium",
+          "description": "检测outerHTML直接赋值"
+        },
+        {
+          "name": "v_html",
+          "pattern": "v-html",
+          "severity": "medium",
+          "description": "检测v-html使用"
+        },
+        {
+          "name": "dangerously_set_inner_html",
+          "pattern": "dangerouslySetInnerHTML",
+          "severity": "medium",
+          "description": "检测React dangerouslySetInnerHTML使用"
+        }
+      ]
+    },
+    "configuration": {
+      "patterns": [
+        {
+          "name": "webpack_source_map",
+          "pattern": "devtool\\s*:\\s*['\"](source-map|eval-source-map|hidden-source-map|inline-source-map|cheap-source-map|cheap-module-source-map)['\"]",
+          "severity": "medium",
+          "description": "检测Webpack源代码泄露配置"
+        },
+        {
+          "name": "webpack_production_source_map",
+          "pattern": "productionSourceMap\\s*:\\s*true",
+          "severity": "medium",
+          "description": "检测生产环境开启source map"
+        },
+        {
+          "name": "cors_vulnerability",
+          "pattern": "Access-Control-Allow-Origin['\"]?\\s+\\*",
+          "severity": "critical",
+          "description": "检测CORS跨域漏洞"
+        },
+        {
+          "name": "sensitive_info_leakage",
+          "patterns": [
+            {
+              "pattern": "(10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})",
+              "description": "检测10.x.x.x内网IP"
+            },
+            {
+              "pattern": "(172\\.(1[6-9]|2[0-9]|3[0-1])\\.\\d{1,3}\\.\\d{1,3})",
+              "description": "检测172.16-31.x.x内网IP"
+            },
+            {
+              "pattern": "(192\\.168\\.\\d{1,3}\\.\\d{1,3})",
+              "description": "检测192.168.x.x内网IP"
+            },
+            {
+              "pattern": "paasst\\.cmbchina\\.cn",
+              "description": "检测paasst.cmbchina.cn域名"
+            },
+            {
+              "pattern": "paasuat\\.cmbchina\\.cn",
+              "description": "检测paasuat.cmbchina.cn域名"
+            },
+            {
+              "pattern": "((api|access|secret|private)[_-]?key|password|client[_-]?secret|auth[_-]?token)\\s*[:=]\\s*['\"](.+)['\"]",
+              "description": "检测敏感密钥硬编码"
+            }
+          ],
+          "severity": "critical",
+          "description": "检测敏感信息泄露"
+        },
+        {
+          "name": "gm_lib_version",
+          "pattern": "version:\\s*\"([01]\\.\\d+\\.\\d+)\"",
+          "severity": "critical",
+          "description": "检测国密库版本过低"
+        },
+        {
+          "name": "vconsole_production",
+          "pattern": "new VConsole\\(\\)",
+          "severity": "critical",
+          "description": "检测生产环境开启vConsole"
+        },
+        {
+          "name": "mock_login",
+          "pattern": "mockLogin|enableMock",
+          "severity": "critical",
+          "description": "检测开启模拟登录"
+        },
+        {
+          "name": "nginx_dangerous_config",
+          "pattern": "autoindex on|stub_status on|server_tokens on",
+          "severity": "critical",
+          "description": "检测Nginx危险配置"
+        },
+        {
+          "name": "nginx_body_size",
+          "pattern": "client_max_body_size\\s+(?!([1-5]m|\\d+k))\\d+[mM]",
+          "severity": "medium",
+          "description": "检测Nginx请求体大小限制不当"
+        },
+        {
+          "name": "local_storage_sensitive",
+          "pattern": "(localStorage|sessionStorage)\\.setItem\\s*\\(\\s*['\"](password|pwd|id_card|mobile|phone|token|credential)['\"]",
+          "severity": "critical",
+          "description": "检测Local Storage敏感信息存储"
+        },
+        {
+          "name": "reverse_proxy_vulnerability",
+          "pattern": "proxy_pass\\s+https?://.*\\/\\s*;",
+          "severity": "critical",
+          "description": "检测反向代理开放后端非必要接口"
+        }
+      ]
+    },
+    "component": {
+      "patterns": [
+        {
+          "name": "file_upload_component",
+          "pattern": "<[A-Z][a-zA-Z0-9]*Upload\\b",
+          "severity": "low",
+          "description": "检测文件上传组件使用"
+        },
+        {
+          "name": "md_sdk_version",
+          "pattern": "['\"]@lp03\\.45/md-sdk['\"]\\s*:\\s*['\"]?(1\\.0\\.[0-6](?![0-9])|0\\.\\d+\\.\\d+)['\"]",
+          "severity": "critical",
+          "description": "检测对公埋点SDK版本过低"
+        }
+      ]
+    },
+    "iis": {
+      "patterns": [
+        {
+          "name": "iis_misconfiguration",
+          "pattern": "<customErrors|<add\\s+name=\"X-Powered-By\"|removeServerHeader\\s*=\\s*\"false\"",
+          "severity": "medium",
+          "description": "检测IIS配置不当"
+        },
+        {
+          "name": "iis_ssl_vulnerability",
+          "pattern": "SSL 2\\.0|SSL 3\\.0|Enabled\\s*=\\s*0xffffffff",
+          "severity": "critical",
+          "description": "检测IIS SSL V2/V3漏洞"
+        }
+      ]
+    }
+  },
+  "output": {
+    "format": "html",
+    "directory": "./reports",
+    "includePassedChecks": false
+  }
+}

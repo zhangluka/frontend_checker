@@ -1,0 +1,25 @@
+{
+  "name": "repos_scanner",
+  "version": "1.0.0",
+  "description": "前端应用安全检查自动化工具",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/test.js"
+  },
+  "dependencies": {
+    "simple-git": "^3.19.1",
+    "semver": "^7.5.4",
+    "chalk": "^4.1.2",
+    "fs-extra": "^11.1.1",
+    "glob": "^10.3.3"
+  },
+  "keywords": [
+    "security",
+    "frontend",
+    "audit",
+    "checker"
+  ],
+  "author": "Frontend Security Team",
+  "license": "MIT"
+}

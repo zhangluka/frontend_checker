@@ -1,0 +1,171 @@
+# ==================== Node.js 和 npm ====================
+
+# 依赖包
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# npm/v16 cache
+.npm
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# ==================== 构建和编译文件 ====================
+
+# Build output
+build/
+dist/
+out/
+.next/
+.nuxt/
+.vuepress/dist
+docs/.vuepress/dist
+
+# 束集器缓存
+.parcel-cache
+
+# Webpack
+.webpack/
+
+# ==================== 日志和临时文件 ====================
+
+# 日志文件
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.temp
+
+# 编辑器临时文件
+*~
+
+# ==================== IDE 和编辑器 ====================
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ==================== 操作系统文件 ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+
+# ==================== 测试文件 ====================
+
+# 测试覆盖率报告
+coverage/
+.nyc_output
+
+# 测试数据
+test-data/
+
+# ==================== 安全和隐私 ====================
+
+# 项目生成的报告（不应提交到版本库）
+reports/
+security-report-*.html
+execution-report-*.json
+
+# 项目生成的日志（不应提交到版本库）
+logs/
+security-check-*.log
+
+# ==================== 其他 ====================
+
+# 忽略所有 .env 文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 忽略上传的文件和临时目录
+uploads/
+uploads-*/
+
+# 忽略项目特定的临时文件
+*.backup
+*.bak
+*.swp
+*.swo
+
+# 忽略 IDE 和编辑器的缓存文件
+.cache/

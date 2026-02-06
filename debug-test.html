@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修复测试</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        #repositories {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 1024px) {
+            #repositories {
+                grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            }
+        }
+        
+        .repository {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .repository:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .repository-header {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .repository-header h2 {
+            margin: 0;
+        }
+        
+        .repository-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9em;
+        }
+        
+        .repository-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.3s ease-out;
+        }
+        
+        .repository.active .repository-content {
+            padding: 20px;
+            max-height: 5000px;
+        }
+        
+        .check-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .check-item.passed {
+            background: #d5f4e6;
+            border-left-color: #27ae60;
+        }
+        
+        .check-item.failed {
+            background: #fdf2f2;
+            border-left-color: #e74c3c;
+        }
+        
+        .check-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .check-title {
+            font-weight: bold;
+        }
+        
+        .check-severity {
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .severity-medium {
+            background: #f1c40f;
+        }
+        
+        .check-message {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .check-details {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eee;
+            font-size: 0.85em;
+            color: #777;
+        }
+        
+        .code-lines {
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .code-lines-header {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #495057;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .code-lines-content {
+            background: #fafafa;
+            padding: 0;
+        }
+        
+        .code-line {
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.8em;
+        }
+        
+        .code-line:last-child {
+            border-bottom: none;
+        }
+        
+        .line-number {
+            min-width: 40px;
+            color: #6c757d;
+            font-size: 0.75em;
+            margin-right: 10px;
+            text-align: right;
+        }
+        
+        .code-line code {
+            background: none;
+            color: #333;
+            padding: 0;
+            flex: 1;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .toggle-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div id="repositories">
+        <div class="repository">
+            <div class="repository-header" onclick="toggleRepository(this)">
+                <h2>📁 仓库1</h2>
+                <div class="repository-stats">
+                    <span>失败: <strong>2</strong>/3</span>
+                    <button class="toggle-btn">展开 ▼</button>
+                </div>
+            </div>
+            <div class="repository-content">
+                <div class="check-item passed">
+                    <div class="check-header">
+                        <div class="check-title">📦 检查 axios 依赖</div>
+                    </div>
+                    <div class="check-message">axios 未安装</div>
+                </div>
+                <div class="check-item failed">
+                    <div class="check-header">
+                        <div class="check-title">⚠️ inner_html</div>
+                        <div class="check-severity severity-medium">中风险</div>
+                    </div>
+                    <div class="check-message">发现innerHTML使用</div>
+                    <div class="check-details">
+                        文件: test.js | 匹配次数: 1
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="repository">
+            <div class="repository-header" onclick="toggleRepository(this)">
+                <h2>📁 仓库2</h2>
+                <div class="repository-stats">
+                    <span>失败: <strong>1</strong>/2</span>
+                    <button class="toggle-btn">展开 ▼</button>
+                </div>
+            </div>
+            <div class="repository-content">
+                <div class="check-item failed">
+                    <div class="check-header">
+                        <div class="check-title">⚠️ dangerously_set_inner_html</div>
+                        <div class="check-severity severity-medium">中风险</div>
+                    </div>
+                    <div class="check-message">发现dangerouslySetInnerHTML使用</div>
+                    <div class="check-details">
+                        文件: test2.js | 匹配次数: 1
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleRepository(headerElement) {
+            console.log('Toggle function called');
+            const repository = headerElement.closest('.repository');
+            console.log('Found repository:', repository);
+            
+            if (!repository) {
+                console.log('Repository not found');
+                return;
+            }
+            
+            repository.classList.toggle('active');
+            console.log('Toggled active class:', repository.classList.contains('active'));
+            
+            const btn = headerElement.querySelector('.toggle-btn');
+            if (btn) {
+                btn.textContent = repository.classList.contains('active') ? '收起 ▲' : '展开 ▼';
+                console.log('Updated button text');
+            }
+        }
+        
+        // 自动展开有问题的仓库
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing');
+            const repos = document.querySelectorAll('.repository');
+            console.log('Found repositories:', repos.length);
+            repos.forEach((repo, index) => {
+                const failedChecks = repo.querySelectorAll('.check-item.failed').length;
+                console.log(\`Repository \${index + 1}: \${failedChecks} failed checks\`);
+                if (failedChecks > 0) {
+                    repo.classList.add('active');
+                    const btn = repo.querySelector('.toggle-btn');
+                    if (btn) btn.textContent = '收起 ▲';
+                    console.log(\`Auto-expanded repository \${index + 1}\`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

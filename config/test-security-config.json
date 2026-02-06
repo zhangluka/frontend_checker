@@ -1,0 +1,66 @@
+{
+  "repositories": [
+    {
+      "name": "test-frontend-app",
+      "url": "https://github.com/test/demo-frontend.git",
+      "branch": "main"
+    }
+  ],
+  "securityRules": {
+    "dependencies": {
+      "axios": {
+        "minVersion": "0.21.0",
+        "severity": "high",
+        "description": "Axios版本必须不低于0.21.0以修复安全漏洞"
+      },
+      "lodash": {
+        "minVersion": "4.17.21",
+        "severity": "medium",
+        "description": "Lodash版本必须不低于4.17.21"
+      }
+    },
+    "sensitiveData": {
+      "patterns": [
+        {
+          "name": "private_key",
+          "pattern": "private[_-]?key[\"']?\\s*[:=]\\s*['\"]\\s*-----BEGIN",
+          "severity": "critical",
+          "description": "检测私钥信息"
+        },
+        {
+          "name": "api_key",
+          "pattern": "(api[_-]?key|apikey)[\"']?\\s*[:=]\\s*['\"][a-zA-Z0-9]{16,}",
+          "severity": "high",
+          "description": "检测API密钥"
+        },
+        {
+          "name": "password",
+          "pattern": "(password|passwd|pwd)[\"']?\\s*[:=]\\s*['\"][^'\"]{6,}",
+          "severity": "medium",
+          "description": "检测明文密码"
+        }
+      ]
+    },
+    "insecureCode": {
+      "patterns": [
+        {
+          "name": "eval_usage",
+          "pattern": "eval\\s*\\(",
+          "severity": "high",
+          "description": "检测eval函数使用"
+        },
+        {
+          "name": "inner_html",
+          "pattern": "innerHTML\\s*=",
+          "severity": "medium",
+          "description": "检测innerHTML直接赋值"
+        }
+      ]
+    }
+  },
+  "output": {
+    "format": "html",
+    "directory": "./reports",
+    "includePassedChecks": false
+  }
+}
